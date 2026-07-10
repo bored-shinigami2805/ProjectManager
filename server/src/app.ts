@@ -25,7 +25,31 @@ export function createApp(): Express {
 
   app.use(attachRequestId);
 
-  app.use(helmet());
+  app.use(
+    helmet({
+      // This process serves JSON, not documents, but a browser that is talked
+      // into rendering a response should find nothing in it that it may execute.
+      // No 'unsafe-inline' anywhere: the client is a built bundle and needs none.
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: {
+          "default-src": ["'self'"],
+          "script-src": ["'self'"],
+          "style-src": ["'self'"],
+          "img-src": ["'self'", "data:"],
+          "connect-src": ["'self'"],
+          "font-src": ["'self'"],
+          "object-src": ["'none'"],
+          "base-uri": ["'none'"],
+          "form-action": ["'none'"],
+          "frame-ancestors": ["'none'"],
+        },
+      },
+      hsts: { maxAge: 31_536_000, includeSubDomains: true, preload: true },
+      referrerPolicy: { policy: "strict-origin" },
+      // X-Content-Type-Options: nosniff is helmet's noSniff default.
+    }),
+  );
 
   app.use(
     cors({
