@@ -6,6 +6,7 @@ import { env } from "./env";
 import { attachRequestId, errorHandler, notFoundHandler } from "./middleware/error";
 import { issueCsrfCookie, verifyCsrf } from "./middleware/csrf";
 import { globalLimiter } from "./middleware/rateLimit";
+import { rejectPrototypePollution, sanitizeMongoOperators } from "./middleware/sanitize";
 import { authRouter } from "./routes/auth";
 import { boardsRouter } from "./routes/boards";
 import { cardsRouter } from "./routes/cards";
@@ -23,6 +24,7 @@ export function createApp(): Express {
   app.disable("x-powered-by");
 
   app.use(attachRequestId);
+
   app.use(helmet());
 
   app.use(
@@ -40,8 +42,12 @@ export function createApp(): Express {
     }),
   );
 
+  // Anything larger is refused by body-parser with a 413 before it is buffered.
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
+
+  app.use(rejectPrototypePollution);
+  app.use(sanitizeMongoOperators);
 
   app.use("/api/health", healthRouter);
 
