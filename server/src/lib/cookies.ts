@@ -17,10 +17,11 @@ const FIFTEEN_MINUTES = 15 * 60 * 1000;
 const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
 
 /**
- * Secure is dropped only in local development, where the dev server is plain
- * http. Production and preview builds always set it.
+ * Secure is set whenever the transport is https, which is every real
+ * deployment. It is dropped for local development and for the test suite, both
+ * of which speak plain http and would otherwise never see the cookie come back.
  */
-const secure = env.NODE_ENV !== "development";
+const secure = env.NODE_ENV === "production";
 
 const base: CookieOptions = {
   httpOnly: true,

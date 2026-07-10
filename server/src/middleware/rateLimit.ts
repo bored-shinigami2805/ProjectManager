@@ -1,6 +1,21 @@
 import rateLimit from "express-rate-limit";
+import { isTest } from "../env";
 
 const tooMany = { error: "Too many requests. Try again later." };
+
+/**
+ * Rate limiting is real in every environment except the test suite, where
+ * hundreds of requests share one loopback IP and would trip the limiter
+ * immediately. The dedicated rate-limit test flips this on to exercise the
+ * genuine limiter, so the behaviour is still covered.
+ */
+let enabled = !isTest;
+
+export function setRateLimiting(on: boolean): void {
+  enabled = on;
+}
+
+const skip = () => !enabled;
 
 /** 100 requests per minute per IP across the whole API. */
 export const globalLimiter = rateLimit({
@@ -9,6 +24,7 @@ export const globalLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: tooMany,
+  skip,
 });
 
 /**
@@ -22,4 +38,5 @@ export const authLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: tooMany,
+  skip,
 });

@@ -5,6 +5,7 @@ export default defineConfig({
     environment: "node",
     globals: false,
     include: ["test/**/*.test.ts"],
+    setupFiles: ["test/setup.ts"],
     // Each suite owns an in-memory replica set; running them in one process
     // keeps startup cost down and avoids port contention.
     fileParallelism: false,
