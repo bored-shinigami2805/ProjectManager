@@ -1,0 +1,67 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: var(--weight-medium);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.md {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.primary:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+.primary:not(:disabled):active {
+  background: var(--accent-active);
+}
+
+.ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.ghost:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.subtle {
+  background: var(--stone-100);
+  color: var(--ink-soft);
+}
+.subtle:not(:disabled):hover {
+  background: var(--stone-200);
+  color: var(--ink);
+}
+
+.danger {
+  background: var(--danger);
+  color: #fff;
+}
+.danger:not(:disabled):hover {
+  background: var(--danger-hover);
+}

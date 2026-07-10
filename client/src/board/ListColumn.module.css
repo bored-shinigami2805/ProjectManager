@@ -1,0 +1,119 @@
+.column {
+  width: 17rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 100%;
+  padding: var(--space-3);
+  background: var(--stone-100);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.column[data-dragging] {
+  opacity: 0.5;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  background: none;
+  text-align: left;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  cursor: grab;
+}
+.title:hover {
+  background: var(--stone-200);
+}
+
+.count {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--ink-faint);
+}
+
+.titleInput {
+  flex: 1;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: var(--ink-faint);
+  font-size: var(--text-md);
+  line-height: 1;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}
+.remove:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-y: auto;
+  min-height: 0.5rem;
+}
+
+.addTrigger {
+  border: 1px dashed var(--border-strong);
+  background: none;
+  color: var(--ink-soft);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+.addTrigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.addInput {
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--ring);
+  resize: vertical;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.addActions {
+  display: flex;
+  gap: var(--space-2);
+}

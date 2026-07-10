@@ -1,0 +1,105 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.groupLabel {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink-soft);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.labelChip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+.labelChip[data-on] {
+  opacity: 1;
+  font-weight: var(--weight-medium);
+}
+.labelChip[data-label="clay"][data-on] { color: var(--label-clay); border-color: var(--label-clay); }
+.labelChip[data-label="moss"][data-on] { color: var(--label-moss); border-color: var(--label-moss); }
+.labelChip[data-label="slate"][data-on] { color: var(--label-slate); border-color: var(--label-slate); }
+.labelChip[data-label="plum"][data-on] { color: var(--label-plum); border-color: var(--label-plum); }
+.labelChip[data-label="rust"][data-on] { color: var(--label-rust); border-color: var(--label-rust); }
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.checkLabel span[data-done] {
+  text-decoration: line-through;
+  color: var(--ink-faint);
+}
+
+.checkRemove {
+  border: none;
+  background: none;
+  color: var(--ink-faint);
+  font-size: var(--text-md);
+  line-height: 1;
+}
+.checkRemove:hover {
+  color: var(--danger);
+}
+
+.addItem {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.addItemInput {
+  flex: 1;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.addItemInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

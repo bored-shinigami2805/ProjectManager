@@ -1,0 +1,70 @@
+.card {
+  list-style: none;
+}
+
+.card[data-dragging] {
+  opacity: 0.4;
+}
+
+.hit {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.hit:hover {
+  border-color: var(--border-strong);
+}
+
+.title {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--text-xs);
+  padding: 1px var(--space-2);
+  border-radius: 999px;
+  background: var(--stone-100);
+  color: var(--ink-soft);
+  border: 1px solid var(--border-strong);
+}
+.label[data-label="clay"] { color: var(--label-clay); border-color: var(--label-clay); }
+.label[data-label="moss"] { color: var(--label-moss); border-color: var(--label-moss); }
+.label[data-label="slate"] { color: var(--label-slate); border-color: var(--label-slate); }
+.label[data-label="plum"] { color: var(--label-plum); border-color: var(--label-plum); }
+.label[data-label="rust"] { color: var(--label-rust); border-color: var(--label-rust); }
+
+.footer {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}
+
+.due {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--stone-100);
+}
+
+.checkCount {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--stone-100);
+}
