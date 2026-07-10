@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType, type HydratedDocument } from "mongoose";
+import { Schema, model, type InferSchemaType } from "mongoose";
 
 const checklistItemSchema = new Schema(
   {
@@ -27,6 +27,5 @@ const cardSchema = new Schema(
 cardSchema.index({ listId: 1, position: 1 });
 
 export type Card = InferSchemaType<typeof cardSchema>;
-export type CardDoc = HydratedDocument<Card>;
-
 export const CardModel = model("Card", cardSchema);
+export type CardDoc = InstanceType<typeof CardModel>;

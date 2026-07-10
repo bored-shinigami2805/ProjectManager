@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType, type HydratedDocument } from "mongoose";
+import { Schema, model, type InferSchemaType } from "mongoose";
 
 export const VERBS = ["created", "updated", "moved", "deleted", "joined", "left"] as const;
 export type Verb = (typeof VERBS)[number];
@@ -26,6 +26,5 @@ const activitySchema = new Schema(
 activitySchema.index({ boardId: 1, _id: -1 });
 
 export type Activity = InferSchemaType<typeof activitySchema>;
-export type ActivityDoc = HydratedDocument<Activity>;
-
 export const ActivityModel = model("Activity", activitySchema);
+export type ActivityDoc = InstanceType<typeof ActivityModel>;

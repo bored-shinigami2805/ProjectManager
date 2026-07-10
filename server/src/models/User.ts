@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType, type HydratedDocument } from "mongoose";
+import { Schema, model, type InferSchemaType } from "mongoose";
 
 const userSchema = new Schema(
   {
@@ -27,6 +27,5 @@ const userSchema = new Schema(
 );
 
 export type User = InferSchemaType<typeof userSchema>;
-export type UserDoc = HydratedDocument<User>;
-
 export const UserModel = model("User", userSchema);
+export type UserDoc = InstanceType<typeof UserModel>;

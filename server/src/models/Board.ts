@@ -1,4 +1,4 @@
-import { Schema, model, type InferSchemaType, type HydratedDocument } from "mongoose";
+import { Schema, model, type InferSchemaType } from "mongoose";
 
 export const ROLES = ["owner", "editor", "viewer"] as const;
 export type Role = (typeof ROLES)[number];
@@ -37,6 +37,5 @@ const boardSchema = new Schema(
 boardSchema.index({ "members.userId": 1, _id: 1 }, { unique: true });
 
 export type Board = InferSchemaType<typeof boardSchema>;
-export type BoardDoc = HydratedDocument<Board>;
-
 export const BoardModel = model("Board", boardSchema);
+export type BoardDoc = InstanceType<typeof BoardModel>;
