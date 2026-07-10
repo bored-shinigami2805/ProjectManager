@@ -7,7 +7,11 @@ import { attachRequestId, errorHandler, notFoundHandler } from "./middleware/err
 import { issueCsrfCookie, verifyCsrf } from "./middleware/csrf";
 import { globalLimiter } from "./middleware/rateLimit";
 import { authRouter } from "./routes/auth";
+import { boardsRouter } from "./routes/boards";
+import { cardsRouter } from "./routes/cards";
 import { healthRouter } from "./routes/health";
+import { listsRouter } from "./routes/lists";
+import { usersRouter } from "./routes/users";
 
 export function createApp(): Express {
   const app = express();
@@ -46,6 +50,12 @@ export function createApp(): Express {
   app.use(verifyCsrf);
 
   app.use("/api/auth", authRouter);
+  app.use("/api/users", usersRouter);
+  // Lists and cards are nested under a board so that authorizeBoard runs before
+  // any handler can see them. There is no /api/cards/:id.
+  app.use("/api/boards/:boardId/lists", listsRouter);
+  app.use("/api/boards/:boardId/cards", cardsRouter);
+  app.use("/api/boards", boardsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
