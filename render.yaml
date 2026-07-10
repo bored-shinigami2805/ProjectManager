@@ -1,0 +1,30 @@
+# Render blueprint for the Kanbo API.
+#
+# Secrets are NOT here on purpose. MONGODB_URI, JWT_SECRET and REFRESH_SECRET
+# are marked sync:false, which tells Render to prompt for them in the dashboard
+# and never store them in this repo. Generate the two JWT secrets with:
+#   openssl rand -base64 48
+services:
+  - type: web
+    name: kanbo-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REFRESH_SECRET
+        sync: false
+      # The Vercel origin, e.g. https://kanbo.vercel.app. With the Vercel rewrite
+      # in place the browser only ever talks to the Vercel origin, but this is
+      # still the value CORS checks against for any direct call.
+      - key: CLIENT_ORIGIN
+        sync: false
