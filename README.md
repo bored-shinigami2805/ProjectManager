@@ -4,9 +4,6 @@ Kanbo is a Trello-style board app. You make boards, add lists to them, and move
 cards between the lists by dragging. Boards can be shared with other people as
 editors or viewers, and every change is written to a per-board activity log.
 
-I built it as a portfolio piece, so the interesting part is not the feature list
-but how carefully the boring things are done: authentication, authorization,
-input validation, and the handful of ways an app like this usually leaks data.
 
 ![Kanbo board](docs/screenshot.svg)
 
